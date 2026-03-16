@@ -1,0 +1,20 @@
+{
+  "name": "gym-landing-ts",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "server": "node server.js",
+    "dev": "npm run build && node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "nodemailer": "^6.9.15"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}
+

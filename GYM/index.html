@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>GYM PowerFit</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav">
+      <div class="logo">PowerFit</div>
+      <ul class="nav-links">
+        <li><a href="#planes">Planes</a></li>
+        <li><a href="#clases">Clases</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <button id="btn-cta" class="btn-primario">Empieza hoy</button>
+    </nav>
+
+    <div class="hero-content">
+      <h1>Transforma tu cuerpo, transforma tu vida</h1>
+      <p>Entrenamientos guiados, maquinaria de última generación y un ambiente motivador.</p>
+      <button id="btn-ver-planes" class="btn-secundario">Ver planes</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="planes" class="seccion">
+      <h2>Planes de membresía</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Plan Básico</h3>
+          <p>Acceso a sala de pesas y cardio.</p>
+          <p class="precio">$25 / mes</p>
+        </article>
+        <article class="card destacado">
+          <h3>Plan Premium</h3>
+          <p>Todo incluido + clases grupales ilimitadas.</p>
+          <p class="precio">$40 / mes</p>
+        </article>
+        <article class="card">
+          <h3>Plan Elite</h3>
+          <p>Incluye entrenador personal y evaluación mensual.</p>
+          <p class="precio">$60 / mes</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="clases" class="seccion seccion-oscura">
+      <h2>Clases destacadas</h2>
+      <div class="grid">
+        <article class="card card-simple">
+          <h3>Cross Training</h3>
+          <p>Alta intensidad para mejorar fuerza y resistencia.</p>
+        </article>
+        <article class="card card-simple">
+          <h3>Indoor Cycling</h3>
+          <p>Cardio explosivo con música y energía al máximo.</p>
+        </article>
+        <article class="card card-simple">
+          <h3>Yoga & Stretching</h3>
+          <p>Mejora tu movilidad, equilibrio y bienestar mental.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contacto" class="seccion">
+      <h2>Agenda tu clase de prueba gratis</h2>
+      <form id="form-contacto" class="formulario">
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" type="text" required />
+        </div>
+        <div class="campo">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required />
+        </div>
+        <div class="campo">
+          <label for="objetivo">Objetivo</label>
+          <select id="objetivo" name="objetivo">
+            <option value="bajar-peso">Bajar de peso</option>
+            <option value="ganar-musculo">Ganar músculo</option>
+            <option value="rendimiento">Mejorar rendimiento</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primario">Reservar</button>
+        <p id="mensaje-form" class="mensaje-form"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 PowerFit Gym. Todos los derechos reservados.</p>
+  </footer>
+
+  <script src="./dist/main.js" type="module"></script>
+</body>
+</html>
