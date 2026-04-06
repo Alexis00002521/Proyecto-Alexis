@@ -1,0 +1,16 @@
+:root {
+  --bg: #14110d;
+  --bg-card: #1c1814;
+  --gold: #c9a44c;
+  --gold-bright: #e8d48a;
+  --gold-dim: rgba(201, 164, 76, 0.35);
+  --cream: #e8e4dc;
+  --cream-muted: #9a948a;
+  --ceramic: #2a2520;
+
+  --font-body: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Allura", cursive;
+
+  --content-max: 38rem;
+  --space-section: 3rem;
+}

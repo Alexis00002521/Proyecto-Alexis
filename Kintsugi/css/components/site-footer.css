@@ -1,0 +1,13 @@
+.site-footer {
+  text-align: center;
+  padding: 2rem 1rem 3rem;
+  color: var(--cream-muted);
+  font-size: 0.95rem;
+}
+
+.site-footer__brand {
+  font-size: 1.25rem;
+  color: var(--gold);
+  opacity: 0.9;
+  margin-bottom: 0.35rem;
+}

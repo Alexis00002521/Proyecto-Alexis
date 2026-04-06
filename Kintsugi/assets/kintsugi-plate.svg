@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" aria-hidden="true">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#e8d48a"/>
+      <stop offset="50%" style="stop-color:#c9a44c"/>
+      <stop offset="100%" style="stop-color:#8b7340"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="100" cy="100" rx="88" ry="88" fill="#2a2520" stroke="rgba(201,164,76,0.25)" stroke-width="1"/>
+  <path d="M100 12 Q 45 55 38 100 Q 32 145 100 188 M 12 100 Q 70 70 188 95 M 95 12 Q 110 100 85 188" fill="none" stroke="url(#goldGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 12 Q 155 90 100 188 M 188 100 Q 120 130 12 88" fill="none" stroke="url(#goldGrad)" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+</svg>
