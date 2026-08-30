@@ -32,7 +32,7 @@ function printConstantes(){
     let variableLocal = 16;
     console.log("constante let: "+ variableLocal);
 
-    // tipo de variable global Modificable
+    // tipo de variable global Modificable evitar el uso de esta. Notaaaaaaaaaaaaaaaaaaaaaaaaaaaa
     var variableGlobal = "9.81 m/s2";
     console.log("constante var: "+ variableGlobal);
 
@@ -81,3 +81,6 @@ function printMathOperators(){
 };
 
 printVariablesName();
+printConstantes();
+printVairiablesType();
+printMathOperators();
