@@ -1,0 +1,20 @@
+{
+  "incidencias": [
+    {
+      "id": 1,
+      "empleado": "Juan Perez",
+      "area": "Contabilidad",
+      "descripcion": "No puedo imprimir documentos",
+      "prioridad": "Alta",
+      "estado": "Pendiente"
+    },
+    {
+      "id": 2,
+      "empleado": "Juan ",
+      "area": "Contabilidad",
+      "descripcion": "No puedo imprimir documentos",
+      "prioridad": "Alta",
+      "estado": "Pendiente"
+    }
+  ]
+}
