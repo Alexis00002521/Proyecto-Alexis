@@ -84,3 +84,4 @@ printVariablesName();
 printConstantes();
 printVairiablesType();
 printMathOperators();
+
