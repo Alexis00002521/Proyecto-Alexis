@@ -1,0 +1,17 @@
+{
+  "name": "minisuper-pro-backend",
+  "version": "1.0.0",
+  "description": "API REST del sistema POS MiniSúper Pro (productos, usuarios, ventas, reabastecimiento y dashboard).",
+  "license": "ISC",
+  "author": "Alexis Merino",
+  "type": "module",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "node --watch src/app.js",
+    "seed": "node src/data/reset.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

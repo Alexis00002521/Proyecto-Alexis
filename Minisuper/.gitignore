@@ -1,0 +1,3 @@
+node_modules
+# base de datos local (se genera sola desde src/data/seed.js)
+backend/src/data/db.json

@@ -1,0 +1,15 @@
+{
+  "name": "minisuper-pro-frontend",
+  "version": "1.0.0",
+  "description": "Interfaz del sistema POS MiniSúper Pro (HTML + Tailwind y Lucide por CDN, lógica en TypeScript).",
+  "private": true,
+  "license": "ISC",
+  "author": "Alexis Merino",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}
