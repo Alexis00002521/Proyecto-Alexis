@@ -1,0 +1,49 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: minisuper_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password_seguro
+      POSTGRES_DB: minisuper
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - minisuper_net
+
+  rustfs:
+    image: rustfs/rustfs:latest
+    container_name: minisuper_rustfs
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9000:9000"   # API S3 (para tu backend y acceso local)
+      - "127.0.0.1:9001:9001"   # Consola Web UI
+    environment:
+      RUSTFS_ACCESS_KEY: minisuper_admin
+      RUSTFS_SECRET_KEY: minisuper_secret_123
+      RUSTFS_CONSOLE_ENABLE: "true"
+    volumes:
+      - rustfs_data:/data
+    networks:
+      - minisuper_net
+
+  mailpit:
+    # Servidor SMTP de desarrollo: los correos no salen de tu máquina.
+    # Bandeja de entrada web: http://localhost:8025
+    image: axllent/mailpit:latest
+    container_name: minisuper_mailpit
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1025:1025"   # SMTP
+      - "127.0.0.1:8025:8025"   # Web UI
+    networks:
+      - minisuper_net
+
+volumes:
+  postgres_data:
+  rustfs_data:
+
+networks:
+  minisuper_net:
+    driver: bridge

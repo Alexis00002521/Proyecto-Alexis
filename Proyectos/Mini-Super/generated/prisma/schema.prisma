@@ -1,0 +1,202 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  SELLER
+}
+
+enum PasswordRequestStatus {
+  PENDIENTE
+  ATENDIDA
+}
+
+enum SaleMode {
+  unit
+  dollar_offer
+  weight_lb
+}
+
+// Usuarios del POS (cajeros y administradores) + campos de NextAuth.
+model User {
+  id          String    @id @default(cuid())
+  name        String
+  role        UserRole  @default(SELLER)
+  isSuspended Boolean   @default(false)
+  deletedAt   DateTime? // Papelera: se purga definitivamente a los 90 días
+  createdAt   DateTime  @default(now())
+
+  // Acceso del POS: usuario + contraseña (bcrypt). Nullable mientras no tenga contraseña.
+  username     String? @unique
+  passwordHash String?
+
+  email            String?                @unique
+  emailVerified    DateTime?
+  image            String?
+  accounts         Account[]
+  sessions         Session[]
+  sales            Sale[]
+  restocks         Restock[]
+  posts            Post[]
+  posSessions      PosSession[]
+  passwordRequests PasswordResetRequest[]
+  adminResetCodes  AdminResetCode[]
+}
+
+// Sesión del POS: el cookie guarda un token aleatorio; en BD solo se guarda su hash SHA-256.
+model PosSession {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+// Solicitud de un vendedor que olvidó su contraseña; la atiende el administrador.
+model PasswordResetRequest {
+  id            String                @id @default(cuid())
+  usuarioId     String
+  usuario       User                  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  estado        PasswordRequestStatus @default(PENDIENTE)
+  fechaCreacion DateTime              @default(now())
+  fechaAtencion DateTime?
+
+  @@index([usuarioId, estado])
+}
+
+// Código de 6 dígitos para recuperar la contraseña de un administrador (guardado con bcrypt).
+model AdminResetCode {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  codeHash  String
+  attempts  Int       @default(0)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model Post {
+  id        Int      @id @default(autoincrement())
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  createdBy   User   @relation(fields: [createdById], references: [id])
+  createdById String
+
+  @@index([name])
+}
+
+// Necessary for Next auth
+model Account {
+  id                       String  @id @default(cuid())
+  userId                   String
+  type                     String
+  provider                 String
+  providerAccountId        String
+  refresh_token            String?
+  access_token             String?
+  expires_at               Int?
+  token_type               String?
+  scope                    String?
+  id_token                 String?
+  session_state            String?
+  user                     User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  refresh_token_expires_in Int?
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model Product {
+  id             String   @id @default(cuid())
+  name           String
+  category       String   @default("Snacks y Otros")
+  imageKey       String? // Clave en S3 ("productos/...webp") o URL completa
+  price          Decimal  @db.Decimal(10, 2)
+  stock          Decimal  @db.Decimal(10, 3) // Unidades enteras o libras/fracciones
+  sellByUnit     Boolean  @default(true)
+  unitsPerDollar Int? // Ej: 4 huevos por $1.00
+  pricePerLb     Decimal? @db.Decimal(10, 2)
+  stockPerLb     Decimal  @default(1) @db.Decimal(10, 3)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  saleItems SaleItem[]
+  restocks  Restock[]
+}
+
+model Sale {
+  id           String     @id @default(cuid())
+  sellerId     String?
+  sellerName   String
+  seller       User?      @relation(fields: [sellerId], references: [id], onDelete: SetNull)
+  total        Decimal    @db.Decimal(10, 2)
+  cashReceived Decimal    @db.Decimal(10, 2)
+  change       Decimal    @db.Decimal(10, 2)
+  items        SaleItem[]
+  createdAt    DateTime   @default(now())
+
+  @@index([createdAt])
+}
+
+model SaleItem {
+  id             String   @id @default(cuid())
+  saleId         String
+  sale           Sale     @relation(fields: [saleId], references: [id], onDelete: Cascade)
+  productId      String?
+  product        Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  productName    String
+  mode           SaleMode
+  modeLabel      String
+  qty            Decimal  @db.Decimal(10, 3)
+  price          Decimal  @db.Decimal(10, 2)
+  stockDeduction Decimal  @db.Decimal(10, 3)
+}
+
+model Restock {
+  id          String   @id @default(cuid())
+  productId   String?
+  product     Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  productName String
+  supplier    String
+  quantity    Int
+  cost        Decimal  @db.Decimal(10, 2)
+  userId      String?
+  userName    String
+  user        User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
+}
