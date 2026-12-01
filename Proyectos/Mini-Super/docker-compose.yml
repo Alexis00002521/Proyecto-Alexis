@@ -7,6 +7,8 @@ services:
       POSTGRES_USER: admin
       POSTGRES_PASSWORD: password_seguro
       POSTGRES_DB: minisuper
+    ports:
+      - "127.0.0.1:5432:5432"   # Para que la app (DATABASE_URL en localhost) la alcance
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:
@@ -35,8 +37,10 @@ services:
     container_name: minisuper_mailpit
     restart: unless-stopped
     ports:
-      - "127.0.0.1:1025:1025"   # SMTP
+      - "127.0.0.1:1025:1025"   # SMTP (IPv4)
+      - "[::1]:1025:1025"       # SMTP (IPv6: "localhost" puede resolver a ::1 en Node)
       - "127.0.0.1:8025:8025"   # Web UI
+      - "[::1]:8025:8025"
     networks:
       - minisuper_net
 
