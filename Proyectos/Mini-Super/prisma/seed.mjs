@@ -36,8 +36,9 @@ async function main() {
   await db.user.deleteMany();
   await db.product.deleteMany();
 
-  // Contraseñas de desarrollo (solo para datos de ejemplo): admin / Admin1234 y cajeros / Cajero1234
+  // Contraseñas de desarrollo (solo para datos de ejemplo): admin / Admin1234, alexis / Alexis1234 y cajeros / Cajero1234
   const adminHash = await bcrypt.hash("Admin1234", 10);
+  const alexisHash = await bcrypt.hash("Alexis1234", 10);
   const sellerHash = await bcrypt.hash("Cajero1234", 10);
 
   await db.user.create({
@@ -47,6 +48,15 @@ async function main() {
       username: "admin",
       passwordHash: adminHash,
       email: "carlos.mendoza@minisuper.local",
+    },
+  });
+  await db.user.create({
+    data: {
+      name: "Alexis",
+      role: "ADMIN",
+      username: "alexis",
+      passwordHash: alexisHash,
+      email: "ccrostiam@gmail.com",
     },
   });
   const ana = await db.user.create({ data: { name: "Ana Gómez", role: "SELLER", username: "ana", passwordHash: sellerHash } });

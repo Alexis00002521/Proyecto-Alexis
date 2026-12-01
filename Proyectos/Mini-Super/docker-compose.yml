@@ -8,7 +8,7 @@ services:
       POSTGRES_PASSWORD: password_seguro
       POSTGRES_DB: minisuper
     ports:
-      - "127.0.0.1:5432:5432"   # Para que la app (DATABASE_URL en localhost) la alcance
+      - "127.0.0.1:5433:5432"   # Host 5433 (5432 suele estar ocupado por un PostgreSQL local). DATABASE_URL usa localhost:5433
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:
@@ -27,20 +27,6 @@ services:
       RUSTFS_CONSOLE_ENABLE: "true"
     volumes:
       - rustfs_data:/data
-    networks:
-      - minisuper_net
-
-  mailpit:
-    # Servidor SMTP de desarrollo: los correos no salen de tu máquina.
-    # Bandeja de entrada web: http://localhost:8025
-    image: axllent/mailpit:latest
-    container_name: minisuper_mailpit
-    restart: unless-stopped
-    ports:
-      - "127.0.0.1:1025:1025"   # SMTP (IPv4)
-      - "[::1]:1025:1025"       # SMTP (IPv6: "localhost" puede resolver a ::1 en Node)
-      - "127.0.0.1:8025:8025"   # Web UI
-      - "[::1]:8025:8025"
     networks:
       - minisuper_net
 

@@ -1,17 +1,10 @@
-// Envío de correos por SMTP (Nodemailer). Configuración en .env: SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_FROM.
-import nodemailer from "nodemailer";
+// Envío de correos con Resend. Configuración en .env: RESEND_API_KEY y MAIL_FROM.
+// MAIL_FROM debe usar un dominio verificado en https://resend.com/domains (ej. "Verificación <no-reply@tudominio.com>").
+import { Resend } from "resend";
 
 import { env } from "~/env";
 
-const transporter = nodemailer.createTransport({
-  host: env.SMTP_HOST,
-  port: env.SMTP_PORT,
-  secure: env.SMTP_PORT === 465,
-  auth:
-    env.SMTP_USER && env.SMTP_PASS
-      ? { user: env.SMTP_USER, pass: env.SMTP_PASS }
-      : undefined,
-});
+const resend = new Resend(env.RESEND_API_KEY);
 
 const escapeHtml = (value: string) =>
   value.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -41,11 +34,18 @@ export async function sendAdminResetCodeEmail(to: string, name: string, code: st
 
   const text = `Hola ${name}.\n\nTu código para recuperar la contraseña de administrador es: ${code}\n\nVence en 10 minutos y admite 3 intentos. Si no lo solicitaste, ignora este correo.`;
 
-  await transporter.sendMail({
+  // Resend no lanza excepciones: devuelve { data, error }, así que hay que revisar error explícitamente.
+  const { data, error } = await resend.emails.send({
     from: env.MAIL_FROM,
-    to,
+    to: [to],
     subject: "Código para recuperar tu contraseña - MiniSúper Pro",
     text,
     html,
   });
+
+  if (error) {
+    throw new Error(`Error enviando correo con Resend: ${error.message}`);
+  }
+
+  return data;
 }

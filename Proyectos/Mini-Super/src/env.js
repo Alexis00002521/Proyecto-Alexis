@@ -20,11 +20,8 @@ export const env = createEnv({
     S3_ACCESS_KEY: z.string(),
     S3_SECRET_KEY: z.string(),
     S3_BUCKET: z.string(),
-    // Correo (recuperación de contraseña de administradores)
-    SMTP_HOST: z.string(),
-    SMTP_PORT: z.coerce.number().int().positive(),
-    SMTP_USER: z.string().optional(), // Opcional: servidores de desarrollo sin autenticación
-    SMTP_PASS: z.string().optional(),
+    // Correo con Resend (recuperación de contraseña de administradores)
+    RESEND_API_KEY: z.string(),
     MAIL_FROM: z.string(),
     NODE_ENV: z
       .enum(["development", "test", "production"])
@@ -55,10 +52,7 @@ export const env = createEnv({
     S3_ACCESS_KEY: process.env.S3_ACCESS_KEY,
     S3_SECRET_KEY: process.env.S3_SECRET_KEY,
     S3_BUCKET: process.env.S3_BUCKET,
-    SMTP_HOST: process.env.SMTP_HOST,
-    SMTP_PORT: process.env.SMTP_PORT,
-    SMTP_USER: process.env.SMTP_USER,
-    SMTP_PASS: process.env.SMTP_PASS,
+    RESEND_API_KEY: process.env.RESEND_API_KEY,
     MAIL_FROM: process.env.MAIL_FROM,
     NODE_ENV: process.env.NODE_ENV,
   },
